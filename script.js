@@ -268,7 +268,7 @@ const galleryData = [
     title: 'Nobar Pertama 🎬🎬🎬',
     desc: 'Ini film pertama kita kalo aku gak salahh... hihihi, senang bisaa lebih sering nonton bareng sekarang...'
   },
-  { img: 'photos/foto8.jpeg',
+  { img: 'photos/foto0.jpeg',
     title: 'Jarang Mulus 🤭🤭🤭',
     desc: 'Aku kasih judul jarang mulus, karena emang sejarang itu kamu pap tanpa kumiss... Dan aku lebih suka yang tanpa kumis ginii, ganteng hihi...'
   },
