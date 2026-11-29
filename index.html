@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My By🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== LOCK SCREEN ===================== -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-balloons-bg" id="lockBalloons"></div>
+    <div class="lock-content">
+      <div class="lock-icon">🔒</div>
+      <h1 class="lock-title">Ada Pesan Spesial<br/>Untukmu..💌</h1>
+      <p class="lock-hint">Masukkan kata sandi untuk membuka</p>
+      <div class="lock-input-wrap">
+        <input type="password" id="lockInput" class="lock-input" placeholder="Kata sandi..." maxlength="20" />
+        <button class="lock-btn" onclick="checkPassword()">Buka 🗝️</button>
+      </div>
+      <p class="lock-error" id="lockError"></p>
+      <p class="lock-hint-small">Petunjuk: panggilan yang aku suka...😉</p>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <div id="mainContent" class="main-content hidden">
+
+    <!-- Floating Balloons Background -->
+    <div class="balloons-container" id="balloonsContainer"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ===== HEADER ===== -->
+    <section class="hero-section">
+      <div class="hero-text">
+        <h1 class="hero-title animate-pop">🎉 Happy Birthday, Byyy!!🎉</h1>
+        <p class="hero-subtitle animate-fadein">Selamat ulang tahun yaaa, nikmati setiap momentnya, rekam reaksinyaa yahh..</p>
+        <p class="hero-date animate-fadein">✨ Untuk kamu yang paling spesiall... ✨</p>
+      </div>
+    </section>
+
+    <!-- ===== CAKE SECTION ===== -->
+    <section class="cake-section" id="cakeSection">
+      <h2 class="section-title">🎂 Tiup Lilinnya!</h2>
+      <p class="section-subtitle">Klik lilinnya satu-satuu yahh, harus sabarrr dan make a wish...</p>
+      <div class="cake-wrapper">
+        <div class="cake" id="cake">
+          <!-- Candles -->
+          <div class="candles-row" id="candlesRow">
+            <div class="candle" data-id="0"><div class="flame" id="flame0"></div></div>
+            <div class="candle" data-id="1"><div class="flame" id="flame1"></div></div>
+            <div class="candle" data-id="2"><div class="flame" id="flame2"></div></div>
+            <div class="candle" data-id="3"><div class="flame" id="flame3"></div></div>
+            <div class="candle" data-id="4"><div class="flame" id="flame4"></div></div>
+          </div>
+          <!-- Cake Layers -->
+          <div class="cake-top">
+            <div class="cake-decoration">🌸🌷🌸</div>
+          </div>
+          <div class="cake-middle">
+            <span class="cake-text">Happy Birthday,Byyyku...🎂</span>
+          </div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+      <button class="blow-btn" id="blowBtn" onclick="blowAllCandles()">💨 Tiup Semua Lilin!</button>
+      <p class="blow-hint" id="blowHint">Masih ada <span id="candleCount">5</span> lilin yang menyala</p>
+      <div class="wish-popup hidden" id="wishPopup">
+        <div class="wish-content">
+          <div class="wish-emoji">🌟✨🌟</div>
+          <h3>Semoga Semua Harapan Kamu Terkabul!</h3>
+          <p>YEAAYYYY, lilinnya sudah ditiup, semoga semua doa dan cita-cita kamu terkabulkaan...✨✨✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section class="gallery-section" id="gallerySection">
+      <h2 class="section-title">📸 Galeri Kenangan...</h2>
+      <p class="section-subtitle">Momen-momen indah yang terus dikenang...</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <!-- Lightbox -->
+      <div class="lightbox hidden" id="lightbox">
+        <div class="lightbox-overlay" onclick="closeLightbox()"></div>
+        <div class="lightbox-content">
+          <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+          <div class="lightbox-img-wrap">
+            <img id="lightboxImg" src="" alt="" />
+          </div>
+          <div class="lightbox-info">
+            <div class="lightbox-title" id="lightboxTitle"></div>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+          </div>
+          <div class="lightbox-nav">
+            <button onclick="prevPhoto()">&#8249;</button>
+            <span class="lightbox-counter" id="lightboxCounter"></span>
+            <button onclick="nextPhoto()">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GIFT SECTION ===== -->
+    <section class="gift-section" id="giftSection">
+      <h2 class="section-title">🎁 Ada Hadiah Untuk kamuu nihh...</h2>
+      <p class="section-subtitle">Klik kotak hadiah untuk membukanya yaahh...</p>
+      <div class="gift-wrapper">
+        <div class="gift-box" id="giftBox" onclick="openGift()">
+          <div class="gift-lid" id="giftLid">
+            <div class="gift-ribbon-top"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-shine"></div>
+          </div>
+          <div class="gift-bow">🎀</div>
+          <p class="gift-click-hint">Klik untuk buka!</p>
+        </div>
+        <div class="flowers-burst hidden" id="flowersBurst"></div>
+      </div>
+      <div class="gift-message hidden" id="giftMessage">
+        <div class="gift-message-inner">
+          <div class="gift-flowers-row">🌸🌺🌼🌻🌹🌷🌸🌺🌼</div>
+          <h3>🐣Untuk kamu yang spesial...🐣</h3>
+          <p>Muhammad Annora Ega Prasetyo...</p>
+          <div class="gift-letter">
+            <p>Haaiii, Byyy..</p>
+            <p>Di hari ulang tahun kamu yang spesial inii, aku mau kamu tau betapa beruntungnyaaa aku bisa kenal dan dekatt sama kamuuu...🥹</p>
+            <p>Setiapp momen yang kitaa laluii ituu indahh dan pastii akan aku ingett teruss...</p>
+            <p>Makasiii udahh banyakk ukirr pelangii dan lukisan indahh di harii² akuuu....</p>
+            <p>Makasiii udahh mauu sayang samaa akuu, udahh mauu sabarr samaa akuu yangg gakk sabaran... :))</p>
+            <p>Makasiii udahh ajarin aku banyakk hall, mungkin menurut kamu itu hal kecill, tpii enggakk bagi akuu...</p>
+            <p>Makasiii karena kamuu teruss berusaha untukk jadii lebihh baikk lagiii....</p>
+            <p>Makasii karenaa kamuu udahh KUATT dan HEBAATTT...</p>
+            <p>Makasiiiiii karenaa kamuuu hadirr sebagaii kamuu, sebagaii Ragaa...</p>
+            <p>Darii kamuu akuu belajarr banyakk hall, meskii kadangg kamuu kayakkk bocill bangett... Hehehehe</p>
+            <p>Akuu jugaa mauu mintaa maaf kaloo selamaaa inii banyakk nyusahin kamuu, tapii kamuu udah sabarr bangett... Gak nyangkaa jugaa aku bisa lewati lebih dari 3 bulann samaa kamuu... :))</p>
+            <p>Di harii bahagiaa inii, aku mauu kamuu teruss bahagiaa, sehatt, dan dikelilingi orangg² tulus yangg sayang samaaa kamuuu...</p>
+            <p>Akuu jugaa harap kamuu bisa semakin dewasaa dan kalo ngambekk gakk lamaa², hehehehe...</p>
+            <p>Makasii sama ayahh dan ibuu karena udah lahirin kamuu dan ngedidik kamuu, sampee jadii kamuu yang kayakk sekarangg iniii...</p>
+            <p>Teruss bersinar terangg dan kejarr semuaa impiann kamuu yahh, terusss semangattt dan lawan semuaa badaii²nyaaa... Kamuu berhargaa dan pantass dapatt yang luar biasaaa...✨✨✨</p>
+            <p>Semoga di usia yang sekarang ini impian dan harapan kamu bisa terwujud dengan cara paling baikk..</p>
+            <p>Semogaa waktuu kebersamaan inii masihh panjanggg.... Teruslah bersinar seperti bintang yang kamu adanya. Kamu luar biasa! ⭐</p>
+            <p class="gift-sign">Dengan doa yang paling tulus,<br/><strong>Yang Selalu Menyayangimu...💌</strong></p>
+          </div>
+          <div class="gift-flowers-row">🌼🌻🌹🌷🌸🌺🌼🌻🌹</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <p>🎂 Made with your byy🐣 especially for you 🎂</p>
+      <p class="footer-sub">Happy Birthday, Byyyku! May all your wishes come true...🌟</p>
+    </footer>
+
+  </div>
+
+  <!-- ===================== MUSIC PLAYER ===================== -->
+  <div class="music-player" id="musicPlayer">
+    <div class="music-disc" id="musicDisc">🎵</div>
+    <div class="music-info">
+      <span class="music-title">🎵 Lagu Spesial</span>
+      <span class="music-status" id="musicStatus">▶ Play</span>
+    </div>
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">▶</button>
+  </div>
+
+  <!-- Hidden audio -->
+  <audio id="bgMusic" loop>
+    <source src="music/lagu.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
